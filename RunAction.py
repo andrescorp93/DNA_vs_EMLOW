@@ -9,11 +9,10 @@ class RunAction(G4UserRunAction):
     def BeginOfRunAction(self, aRun):
         # Вызывается в начале каждого рана
         print("RUN START ")
-        self.evt_data.Reset()
+        self.evt_data.Reset(aRun.GetRunID())
 
     def EndOfRunAction(self, aRun):
         # Вызывается в конце каждого рана
-        self.evt_data.DumpRunData() # Вызываем метод, записывающий данные на диск
+        self.evt_data.DumpRunData(aRun.GetNumberOfEvent())
         print(f" Number of events: {aRun.GetNumberOfEvent()}")
         print("RUN END ")
-

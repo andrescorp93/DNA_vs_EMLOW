@@ -3,9 +3,10 @@ from geant4_pybind import *
 
 class DetectorConstruction(G4VUserDetectorConstruction):
 
-    def __init__(self):
+    def __init__(self, max_step=None):
         super().__init__()
         self.size = 1.*mm
+        self.ice_user_limits = G4UserLimits(max_step) if max_step is not None else None
 
     def Construct(self):
         nist = G4NistManager.Instance()
@@ -20,9 +21,9 @@ class DetectorConstruction(G4VUserDetectorConstruction):
         icemat = nist.BuildMaterialWithNewDensity('Ice', 'G4_WATER', 0.900 * g / cm3, 10.*kelvin)
         solidIce = G4Box('solidIce', 50*um, 50*um, 50*um);
         logicIce = G4LogicalVolume(solidIce, icemat, 'logicIce');
-        # logicIce.SetUserLimits(G4UserLimits(10.*nm))
+        if self.ice_user_limits is not None:
+            logicIce.SetUserLimits(self.ice_user_limits)
         physicIce = G4PVPlacement(None, G4ThreeVector(0,0,0), logicIce, 'physicIce', logic, False, 0, checkOverlaps);
         
         return physic
     
-

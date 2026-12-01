@@ -6,7 +6,7 @@ from EventAction import EventAction
 from StackingAction import StackingAction
 from SteppingAction import SteppingAction
 from EventData import EventData
-from PhysicsList import *
+from PhysicsList import PhysicsList, QBBCEM4
 
 import sys
 
@@ -43,10 +43,18 @@ runManager = G4RunManagerFactory.CreateRunManager(G4RunManagerType.Serial)
 # runManager = G4RunManagerFactory.CreateRunManager(G4RunManagerType.MT, 4)
 
 # Инициализации геометрии
-runManager.SetUserInitialization(DetectorConstruction())
+# Ограничение действует в Ice при подключённом G4StepLimiterPhysics.
+runManager.SetUserInitialization(DetectorConstruction(max_step=0.1 * um))
 
 # Инициализация физики
 # physicsList = FTFP_BERT()
+# physicsList = LBE()
+# physicsList = QBBC()
+# physicsList = QBBCEM4()
+# physicsList.RegisterPhysics(G4EmDNAPhysics())
+# physicsList.RegisterPhysics(G4EmDNAChemistry())
+# physicsList.RegisterPhysics(G4OpticalPhysics())
+# physicsList = Shielding()
 physicsList = PhysicsList()
 # cutLength = 1*nm
 # physicsList.SetCutValue(cutLength, "gamma");
@@ -75,5 +83,6 @@ if len(sys.argv) == 1:
 #   Фоновый режим, если был передан macro-файл в качестве аргумента
 else:
     fileName = sys.argv[1]
-    UImanager.ApplyCommand("/control/execute "+fileName)
-
+    status = UImanager.ApplyCommand("/control/execute " + fileName)
+    if status is not None and int(status) != 0:
+        raise SystemExit(f"Geant4 macro failed with status {int(status)}: {fileName}")

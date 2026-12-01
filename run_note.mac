@@ -1,0 +1,55 @@
+##/run/numberOfThreads 4  # for multithread mode
+    #
+    /run/initialize
+    /random/setSeeds 100 200
+    #
+    /control/verbose 1
+    #/run/verbose 1
+    /event/verbose 0
+    /tracking/verbose 1
+    /run/setCut 1 nm
+    #/cuts/setLowEdge 200 eV
+    #
+    /gun/particle e-
+    /gun/energy 1000.0000000000123 MeV
+    #
+    /output/path temp/output001.npz
+    /run/beamOn 1
+    /output/path temp/output002.npz
+    /run/beamOn 1
+    /output/path temp/output003.npz
+    /run/beamOn 1
+    /output/path temp/output004.npz
+    /run/beamOn 1
+    /output/path temp/output005.npz
+    /run/beamOn 1
+    /output/path temp/output006.npz
+    /run/beamOn 1
+    /output/path temp/output007.npz
+    /run/beamOn 1
+    /output/path temp/output008.npz
+    /run/beamOn 1
+    /output/path temp/output009.npz
+    /run/beamOn 1
+    /output/path temp/output010.npz
+    /run/beamOn 1
+    /output/path temp/output011.npz
+    /run/beamOn 1
+    /output/path temp/output012.npz
+    /run/beamOn 1
+    /output/path temp/output013.npz
+    /run/beamOn 1
+    /output/path temp/output014.npz
+    /run/beamOn 1
+    /output/path temp/output015.npz
+    /run/beamOn 1
+    /output/path temp/output016.npz
+    /run/beamOn 1
+    /output/path temp/output017.npz
+    /run/beamOn 1
+    /output/path temp/output018.npz
+    /run/beamOn 1
+    /output/path temp/output019.npz
+    /run/beamOn 1
+    /output/path temp/output020.npz
+    /run/beamOn 1

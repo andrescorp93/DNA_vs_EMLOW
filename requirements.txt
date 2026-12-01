@@ -1,0 +1,11 @@
+# Симуляции и чтение результатов HDF5
+geant4-pybind==0.1.3
+numpy
+h5py
+
+# Анализ результатов и запуск ноутбуков
+scipy
+matplotlib
+ipython
+ipykernel
+notebook

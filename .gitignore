@@ -1,0 +1,39 @@
+# Локальная среда, кэши и тесты
+__pycache__/
+*.py[cod]
+.vscode/
+/.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+/tests/
+/list.txt
+
+# Результаты симуляций и анализа
+/alpha/
+/e-/
+/proton/
+/QBBC/
+/results/
+/sweep/
+/sweep_a_with_electrons/
+/sweep_with_electrons/
+/stopping_power_fit_results/
+/stopping_power_fit_results_*/
+/stopping_power.csv
+
+*.h5
+*.hdf5
+*.npz
+*.trackz
+*.root
+*.h5.tmp
+*.hdf5.tmp
+*.npz.tmp
+*.trackz.tmp
+*.root.tmp
+
+# Временные файлы и история команд Geant4
+/temp/
+/temp.out
+/G4History.macro
+/Git.log

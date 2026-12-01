@@ -2,7 +2,7 @@ from geant4_pybind import *
 
 class PrimaryGeneratorAction(G4VUserPrimaryGeneratorAction):
 
-    def __init__(self, data, particle_type = 'proton', energy=10*MeV, pos=[0,0,-0.4*mm]):
+    def __init__(self, data, particle_type = 'alpha', energy=10*MeV, pos=[0,0,-0.4*mm]):
         super().__init__()
         self.data = data
         self.particle_gun = G4ParticleGun(1)
